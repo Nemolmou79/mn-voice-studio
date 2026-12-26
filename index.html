@@ -22,6 +22,7 @@
     .btn-primary { background: #0f172a; color: #facc15; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
+    .btn-blue { background: #0284c7; color: #fff; }
     .btn-outline { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
     .hidden { display: none; }
     .qr-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 16px; }
@@ -115,8 +116,7 @@
     <div id="userList"></div>
   </div>
 </div>
-
-
+<script>
   const API = "https://" + "mn-voice-backend" + ".onrender.com";
   const TG_USER = "Vipsignale9999";
   let uid = localStorage.getItem("mn_voice_user_id") || ("MN-" + Math.floor(10000 + Math.random() * 90000));
@@ -124,16 +124,16 @@
   document.getElementById("uidBox").innerText = uid;
 
   function go(t, el) {
-    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(function(x) { x.classList.remove("active"); });
     el.classList.add("active");
-    ["studio", "vip", "admin"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== t));
+    ["studio", "vip", "admin"].forEach(function(id) { document.getElementById("tab-" + id).classList.toggle("hidden", id !== t); });
   }
   function countChar() { document.getElementById("charCount").innerText = document.getElementById("txt").value.length.toLocaleString() + " / 50,000"; }
   function copyId() { navigator.clipboard.writeText(uid); alert("បានចម្លងលេខ ID៖ " + uid); }
   function copyAba() { navigator.clipboard.writeText("714409222"); alert("បានចម្លងលេខគណនី ABA៖ 714409222"); }
   function sendTelegram() {
     const msg = encodeURIComponent("សួស្តី Admin! ខ្ញុំបានបង់ប្រាក់ $10.00 សម្រាប់ MN Voice Studio រួចហើយ។ នេះជាលេខ ID របស់ខ្ញុំ៖ " + uid);
-    window.open("https://t.me" + TG_USER + "?text=" + msg, "_blank");
+    window.open("https://" + "t.me/" + TG_USER + "?text=" + msg, "_blank");
   }
 
   async function status() {
@@ -203,7 +203,7 @@
       if (!r.ok) return alert(d.detail || "បរាជ័យ!");
       const box = document.getElementById("userList");
       if (!d.users.length) return box.innerHTML = "<p style='text-align:center;color:#64748b;'>មិនទាន់មានអតិថិជនទេ</p>";
-      box.innerHTML = d.users.map(u => `<div class="user-item"><div><b>${u.user_id}</b><br><span style="color:#64748b;">សល់ ${u.days_remaining} ថ្ងៃ (${u.expiry})</span></div><button onclick="vip('${u.user_id}', 0)" style="background:#fee2e2;color:#dc2626;border:none;padding:6px 10px;border-radius:8px;font-weight:bold;">បិទសិទ្ធិ</button></div>`).join("");
+      box.innerHTML = d.users.map(function(u) { return "<div class='user-item'><div><b>" + u.user_id + "</b><br><span style='color:#64748b;'>សល់ " + u.days_remaining + " ថ្ងៃ (" + u.expiry + ")</span></div><button onclick=\"vip('" + u.user_id + "', 0)\" style='background:#fee2e2;color:#dc2626;border:none;padding:6px 10px;border-radius:8px;font-weight:bold;'>បិទសិទ្ធិ</button></div>"; }).join("");
     } catch (e) { alert("មានបញ្ហាភ្ជាប់ Server!"); }
   }
   status();
