@@ -1,6 +1,124 @@
-<script>
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MN Voice Studio</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Khmer OS Battambang', system-ui, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; }
+    .header { background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+    .header h1 { margin: 0; font-size: 18px; }
+    .badge-free { background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: bold; }
+    .badge-vip { background: #16a34a; color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: bold; }
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .tab { flex: 1; text-align: center; padding: 12px 8px; font-size: 14px; font-weight: bold; color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; }
+    .tab.active { color: #0f172a; border-bottom-color: #eab308; }
+    .container { max-width: 600px; margin: 16px auto; padding: 0 12px; }
+    .card { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+    textarea, select, input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin-bottom: 12px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+    .btn-primary { background: #0f172a; color: #facc15; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-outline { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+    .hidden { display: none; }
+    .qr-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 16px; }
+    .id-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 12px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin: 10px 0; }
+    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-row > * { flex: 1; margin-bottom: 0; }
+    .ai-box { background: #f0f9ff; border: 1px solid #bae6fd; padding: 12px; border-radius: 12px; margin-bottom: 14px; }
+    .user-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>🎙️ MN Voice Studio</h1>
+  <span id="badge" class="badge-free">កំពុងពិនិត្យ...</span>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="go('studio', this)">ស្ទូឌីយោ (Studio)</div>
+  <div class="tab" onclick="go('vip', this)">កញ្ចប់ $10/ខែ</div>
+  <div class="tab" onclick="go('admin', this)">Admin</div>
+</div>
+<div class="container">
+  <div id="tab-studio" class="card">
+    <h3 style="margin-top:0;">បម្លែងអត្ថបទទៅជាសំឡេងខ្មែរ</h3>
+    <div class="ai-box">
+      <label style="color:#0369a1;">✨ ឱ្យ AI ជួយសរសេរអត្ថបទនិយាយស្វ័យប្រវត្តិ៖</label>
+      <div class="btn-row" style="margin-top:0;">
+        <input type="text" id="aiTopic" placeholder="វាយប្រធានបទ (ឧ. លក់ឡេ, SuperFin)..." style="margin-bottom:0; flex:2;">
+        <button id="aiBtn" class="btn btn-blue" type="button" onclick="aiWrite()" style="flex:1;">✨ សរសេរ</button>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <label>សរសេរអត្ថបទខ្មែរ៖</label>
+      <span id="charCount" style="font-size:12px; color:#64748b;">0 / 50,000</span>
+    </div>
+    <textarea id="txt" rows="5" oninput="countChar()" placeholder="សូមសរសេរ ឬ Paste អត្ថបទខ្មែរនៅទីនេះ..."></textarea>
+    <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+      <div>
+        <label>ជ្រើសរើសសំឡេង៖</label>
+        <select id="voice" style="margin-bottom:0;">
+          <option value="sokha">🎙️ MN សំឡេងប្រុស</option>
+          <option value="bopha">🎙️ MN សំឡេងស្រី</option>
+        </select>
+      </div>
+      <div>
+        <label>ល្បឿននិយាយ៖</label>
+        <select id="rate" style="margin-bottom:0;">
+          <option value="-15%">🐢 យឺត (0.85x)</option>
+          <option value="+0%" selected>⚡ ធម្មតា (1.0x)</option>
+          <option value="+15%">🚀 លឿន (1.15x)</option>
+        </select>
+      </div>
+    </div>
+    <button id="demoBtn" class="btn btn-outline" type="button" onclick="gen(true)">🎧 ស្តាប់សំឡេងគំរូ (ហ្វ្រី)</button>
+    <button id="genBtn" class="btn btn-primary" type="button" onclick="gen(false)">▶️ បង្កើតសំឡេងពេញលេញឥឡូវនេះ</button>
+    <div id="resBox" class="hidden" style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px; margin-top:10px;">
+      <div style="color:#16a34a; font-weight:bold; margin-bottom:6px;">✅ បង្កើតសំឡេងបានជោគជ័យ!</div>
+      <audio id="player" controls style="width:100%; margin:8px 0;"></audio>
+      <a id="dlLink" href="#" download="MN_Voice.mp3" style="text-decoration:none;"><button class="btn btn-green">⬇️ ទាញយកឯកសារ MP3</button></a>
+    </div>
+  </div>
+  <div id="tab-vip" class="card hidden">
+    <h3 style="margin-top:0;">ទិញកញ្ចប់សមាជិក VIP ($10.00 / ៣០ ថ្ងៃ)</h3>
+    <div class="qr-box">
+      <div style="color:#dc2626; font-weight:bold; font-size:17px;">ទូទាត់តាម ABA KHQR</div>
+      <img src="aba_mobile_1798315441416.png" style="width:230px; max-width:100%; border-radius:12px; margin:12px auto; display:block; border:2px solid #dc2626;">
+      <div style="font-weight:bold;">ឈ្មោះគណនី៖ NIMORL MAO</div>
+      <div style="font-weight:bold; margin-top:2px;">លេខគណនី USD៖ 714 409 222</div>
+      <div style="color:#dc2626; font-size:19px; font-weight:bold; margin-top:4px;">ចំនួនទឹកប្រាក់៖ $10.00 / ខែ</div>
+      <div class="btn-row">
+        <a href="aba_mobile_1798315441416.png" download="ABA_KHQR_NIMORL_MAO.png" style="text-decoration:none;"><button class="btn btn-red" type="button">⬇️ Save រូប QR</button></a>
+        <button class="btn btn-outline" type="button" onclick="copyAba()">📋 Copy លេខ ABA</button>
+      </div>
+    </div>
+    <label>លេខសម្គាល់ ID របស់អ្នក៖</label>
+    <div id="uidBox" class="id-box">MN-00000</div>
+    <button class="btn btn-outline" onclick="copyId()">📋 ចម្លងលេខ ID របស់ខ្ញុំ</button>
+    <button class="btn btn-blue" onclick="sendTelegram()">✈️ ផ្ញើលេខ ID & វិក្កយបត្រទៅ Telegram Admin</button>
+  </div>
+  <div id="tab-admin" class="card hidden">
+    <h3 style="margin-top:0;">ផ្ទាំងគ្រប់គ្រង Admin</h3>
+    <label>លេខកូដសម្ងាត់ Admin៖</label>
+    <input type="password" id="sec" placeholder="បញ្ចូលលេខកូដសម្ងាត់ Admin...">
+    <button class="btn btn-primary" onclick="vip(uid, 3650)">👑 បើកសិទ្ធិ Admin ប្រើសេរី (១០ ឆ្នាំ)</button>
+    <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
+    <label>លេខ ID របស់អតិថិជន៖</label>
+    <input type="text" id="tid" placeholder="បញ្ចូលលេខ ID អតិថិជន...">
+    <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+      <button class="btn btn-green" onclick="vip(document.getElementById('tid').value.trim(), 30)">✅ បើក 30 ថ្ងៃ</button>
+      <button class="btn btn-outline" onclick="loadUsers()">📋 មើលបញ្ជីភ្ញៀវ VIP</button>
+    </div>
+    <div id="userList"></div>
+  </div>
+</div>
+
+
   const API = "https://" + "mn-voice-backend" + ".onrender.com";
-  const TG_USER = "nimorlmao";
+  const TG_USER = "Vipsignale9999";
   let uid = localStorage.getItem("mn_voice_user_id") || ("MN-" + Math.floor(10000 + Math.random() * 90000));
   localStorage.setItem("mn_voice_user_id", uid);
   document.getElementById("uidBox").innerText = uid;
