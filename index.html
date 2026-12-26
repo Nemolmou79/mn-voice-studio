@@ -19,7 +19,7 @@
     label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; }
     textarea, select, input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin-bottom: 14px; outline: none; }
     textarea:focus, select:focus, input:focus { border-color: #eab308; }
-    .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
     .btn-primary { background: #0f172a; color: #facc15; }
     .btn-green { background: #16a34a; color: #ffffff; }
     .btn-outline { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
@@ -88,13 +88,16 @@
   <!-- ផ្ទាំងទី ៣៖ Admin -->
   <div id="tab-admin" class="card hidden">
     <h3 style="margin-top:0;">ផ្ទាំងគ្រប់គ្រង Admin (បើកសិទ្ធិ VIP)</h3>
-    <label>លេខ ID របស់អតិថិជន (ឧទាហរណ៍៖ MN-82647)៖</label>
-    <input type="text" id="adminTargetId" placeholder="បញ្ចូលលេខ ID អតិថិជន...">
-
     <label>លេខកូដសម្ងាត់ Admin៖</label>
     <input type="password" id="adminSecret" placeholder="បញ្ចូលលេខកូដសម្ងាត់ Admin...">
 
-    <button class="btn btn-green" onclick="approveVip()">✅ អនុម័តបើកសិទ្ធិ 30 ថ្ងៃ</button>
+    <button class="btn btn-primary" onclick="activateOwnerFree()">👑 បើកសិទ្ធិ Admin ប្រើសេរី (១០ ឆ្នាំ)</button>
+    <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0;">
+
+    <label>លេខ ID របស់អតិថិជន (ឧទាហរណ៍៖ MN-82647)៖</label>
+    <input type="text" id="adminTargetId" placeholder="បញ្ចូលលេខ ID អតិថិជន...">
+
+    <button class="btn btn-green" onclick="approveVip(30)">✅ អនុម័តបើកសិទ្ធិអតិថិជន 30 ថ្ងៃ</button>
   </div>
 </div>
 
@@ -128,7 +131,7 @@
       const data = await res.json();
       if (data.is_vip) {
         badge.className = "badge-vip";
-        badge.innerText = `VIP (${data.days_remaining} ថ្ងៃ)`;
+        badge.innerText = data.days_remaining > 1000 ? "ADMIN (ឥតកំណត់)" : `VIP (${data.days_remaining} ថ្ងៃ)`;
       } else {
         badge.className = "badge-free";
         badge.innerText = "មិនទាន់ទិញកញ្ចប់";
@@ -172,11 +175,20 @@
     }
   }
 
-  async function approveVip() {
+  async function activateOwnerFree() {
+    const secret = document.getElementById("adminSecret").value.trim();
+    if (!secret) return alert("សូមបញ្ចូលលេខកូដសម្ងាត់ Admin!");
+    await sendApprove(userId, 3650, secret);
+  }
+
+  async function approveVip(days) {
     const targetId = document.getElementById("adminTargetId").value.trim();
     const secret = document.getElementById("adminSecret").value.trim();
     if (!targetId || !secret) return alert("សូមបញ្ចូលលេខ ID និងលេខកូដសម្ងាត់!");
+    await sendApprove(targetId, days, secret);
+  }
 
+  async function sendApprove(targetId, days, secret) {
     try {
       const res = await fetch(`${API_BASE}/api/admin/approve`, {
         method: "POST",
@@ -184,13 +196,13 @@
           "Content-Type": "application/json",
           "X-Admin-Key": secret
         },
-        body: JSON.stringify({ user_id: targetId, days: 30 })
+        body: JSON.stringify({ user_id: targetId, days: days })
       });
       const data = await res.json();
       if (!res.ok) {
         alert(data.detail || "បរាជ័យ!");
       } else {
-        alert(`✅ បានបើកសិទ្ធិ VIP រយៈពេល 30 ថ្ងៃជូនគណនី ${data.user_id} រួចរាល់!`);
+        alert(`✅ បានបើកសិទ្ធិជូនគណនី ${data.user_id} រយៈពេល ${days} ថ្ងៃរួចរាល់!`);
         checkVipStatus();
       }
     } catch (e) {
