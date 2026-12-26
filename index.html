@@ -19,15 +19,18 @@
     label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; }
     textarea, select, input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin-bottom: 14px; outline: none; }
     textarea:focus, select:focus, input:focus { border-color: #eab308; }
-    .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
     .btn-primary { background: #0f172a; color: #facc15; }
     .btn-green { background: #16a34a; color: #ffffff; }
-    .btn-outline { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-red { background: #dc2626; color: #ffffff; }
+    .btn-outline { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
     .hidden { display: none; }
     .result-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 14px; margin-top: 14px; }
     audio { width: 100%; margin: 10px 0; }
-    .qr-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px; }
+    .qr-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 16px; }
     .id-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 12px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 1px; margin: 10px 0; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-row > * { flex: 1; margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -44,7 +47,6 @@
 </div>
 
 <div class="container">
-  <!-- ផ្ទាំងទី ១៖ ស្ទូឌីយោ -->
   <div id="tab-studio" class="card">
     <h3 style="margin-top:0;">បម្លែងអត្ថបទទៅជាសំឡេងខ្មែរ</h3>
     <label>សរសេរអត្ថបទខ្មែរ៖</label>
@@ -67,25 +69,31 @@
     </div>
   </div>
 
-  <!-- ផ្ទាំងទី ២៖ កញ្ចប់ $10/ខែ -->
   <div id="tab-vip" class="card hidden">
     <h3 style="margin-top:0;">ទិញកញ្ចប់សមាជិក VIP ($10.00 / ៣០ ថ្ងៃ)</h3>
     <div class="qr-box">
       <div style="color:#dc2626; font-weight:bold; font-size:17px;">ទូទាត់តាម ABA KHQR</div>
-      <img src="ឈ្មោះរូបភាព.jpg" style="width:220px; max-width:100%; border-radius:12px; margin:10px auto; display:block; border:2px solid #dc2626;">
-      <div style="font-size:15px; font-weight:bold; margin-top:6px;">ឈ្មោះគណនី៖ NIMORL MAO</div>
-      <div style="color:#dc2626; font-size:20px; font-weight:bold; margin-top:4px;">ចំនួនទឹកប្រាក់៖ $10.00 / ខែ</div>
+      <img src="aba_mobile_1798315441416.png" alt="ABA KHQR" style="width:230px; max-width:100%; border-radius:12px; margin:12px auto; display:block; border:2px solid #dc2626; box-shadow:0 4px 12px rgba(220,38,38,0.15);">
+      <div style="font-size:15px; font-weight:bold;">ឈ្មោះគណនី៖ NIMORL MAO</div>
+      <div style="font-size:15px; font-weight:bold; color:#0f172a; margin-top:2px;">លេខគណនី USD៖ 714 409 222</div>
+      <div style="color:#dc2626; font-size:19px; font-weight:bold; margin-top:4px;">ចំនួនទឹកប្រាក់៖ $10.00 / ខែ</div>
+
+      <div class="btn-row">
+        <a href="aba_mobile_1798315441416.png" download="ABA_KHQR_NIMORL_MAO.png" style="text-decoration:none;">
+          <button class="btn btn-red" type="button">⬇️ Save រូប QR</button>
+        </a>
+        <button class="btn btn-outline" type="button" onclick="copyAbaAccount()">📋 Copy លេខ ABA</button>
+      </div>
     </div>
 
     <label>លេខសម្គាល់ ID របស់អ្នក (ផ្ញើទៅ Admin ក្រោយបង់ប្រាក់)៖</label>
     <div id="userIdDisplay" class="id-box">MN-00000</div>
     <button class="btn btn-outline" onclick="copyUserId()">📋 ចម្លងលេខ ID របស់ខ្ញុំ</button>
     <p style="font-size:13px; color:#64748b; margin-top:12px; line-height:1.5;">
-      បន្ទាប់ពីស្កេនទូទាត់ប្រាក់ $10.00 រួចរាល់ សូមចុចចម្លង «លេខ ID» ខាងលើ ផ្ញើមកកាន់ Admin ជាមួយវិក្កយបត្រ ដើម្បីបើកសិទ្ធិប្រើប្រាស់ ៣០ ថ្ងៃភ្លាមៗ។
+      បន្ទាប់ពីស្កេន ឬផ្ទេរប្រាក់ $10.00 រួចរាល់ សូមចុចចម្លង «លេខ ID» ខាងលើ ផ្ញើមកកាន់ Admin ជាមួយវិក្កយបត្រ ដើម្បីបើកសិទ្ធិប្រើប្រាស់ ៣០ ថ្ងៃភ្លាមៗ។
     </p>
   </div>
 
-  <!-- ផ្ទាំងទី ៣៖ Admin -->
   <div id="tab-admin" class="card hidden">
     <h3 style="margin-top:0;">ផ្ទាំងគ្រប់គ្រង Admin (បើកសិទ្ធិ VIP)</h3>
     <label>លេខកូដសម្ងាត់ Admin៖</label>
@@ -102,7 +110,7 @@
 </div>
 
 <script>
-  const API_BASE = "https://mn-voice-backend.onrender.com";
+  const API_BASE = "https://onrender.com";
   let userId = localStorage.getItem("mn_voice_user_id");
   if (!userId) {
     userId = "MN-" + Math.floor(10000 + Math.random() * 90000);
@@ -122,6 +130,11 @@
   function copyUserId() {
     navigator.clipboard.writeText(userId);
     alert("បានចម្លងលេខ ID៖ " + userId);
+  }
+
+  function copyAbaAccount() {
+    navigator.clipboard.writeText("714409222");
+    alert("បានចម្លងលេខគណនី ABA៖ 714409222 (NIMORL MAO)");
   }
 
   async function checkVipStatus() {
@@ -188,29 +201,3 @@
     await sendApprove(targetId, days, secret);
   }
 
-  async function sendApprove(targetId, days, secret) {
-    try {
-      const res = await fetch(`${API_BASE}/api/admin/approve`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Key": secret
-        },
-        body: JSON.stringify({ user_id: targetId, days: days })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        alert(data.detail || "បរាជ័យ!");
-      } else {
-        alert(`✅ បានបើកសិទ្ធិជូនគណនី ${data.user_id} រយៈពេល ${days} ថ្ងៃរួចរាល់!`);
-        checkVipStatus();
-      }
-    } catch (e) {
-      alert("មានបញ្ហាក្នុងការភ្ជាប់ទៅ Server!");
-    }
-  }
-
-  checkVipStatus();
-</script>
-</body>
-</html>
