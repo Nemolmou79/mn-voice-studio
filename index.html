@@ -1,1 +1,190 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MN Voice Studio - បម្លែងអត្ថបទទៅជាសំឡេងខ្មែរ</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Kantumruy Pro', sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { background: #f59e0b; color: #000; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+    .badge.vip { background: #10b981; color: #fff; }
+    .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    textarea, select, input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; margin-top: 6px; margin-bottom: 14px; }
+    button { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .btn-primary { background: #0f172a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-green { background: #10b981; color: #fff; margin-top: 10px; text-decoration: none; display: inline-block; text-align: center; padding: 12px; border-radius: 10px; font-weight: bold; width: 100%; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 12px; background: #e2e8f0; border-radius: 10px; font-weight: bold; color: #0f172a; }
+    .tab-btn.active { background: #0f172a; color: #fff; }
+    .hidden { display: none; }
+    .id-box { background: #f8fafc; border: 1px dashed #64748b; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin: 10px 0; }
+  </style>
+</head>
+<body>
 
+<header>
+  <div>🎙️ <b>MN Voice Studio</b></div>
+  <div id="statusBadge" class="badge">មិនទាន់ទិញកញ្ចប់</div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('studio')">ស្ទូឌីយោ (Studio)</button>
+    <button class="tab-btn" onclick="switchTab('pricing')">កញ្ចប់ $10/ខែ</button>
+    <button class="tab-btn" onclick="switchTab('admin')">Admin</button>
+  </div>
+
+  <div id="studioTab" class="card">
+    <h3 style="margin-top:0">បម្លែងអត្ថបទទៅជាសំឡេងខ្មែរ</h3>
+    <label>អត្ថបទរបស់អ្នក៖</label>
+    <textarea id="textInput" rows="5" placeholder="សូមសរសេរ ឬបិទភ្ជាប់អត្ថបទនៅទីនេះ..."></textarea>
+
+    <label>ជ្រើសរើសសំឡេង៖</label>
+    <select id="voiceSelect">
+      <option value="sokha">សុខា (សំឡេងប្រុស · កក់ក្ដៅ)</option>
+      <option value="bopha">បុប្ផា (សំឡេងស្រី · រីករាយ)</option>
+      <option value="dara">ដារា (សំឡេងប្រុសធ្ងន់ · ផ្សាយពាណិជ្ជកម្ម)</option>
+    </select>
+
+    <button id="genBtn" class="btn-primary" onclick="generateAudio()">▶️ បង្កើតសំឡេងឥឡូវនេះ</button>
+
+    <div id="resultBox" class="hidden" style="margin-top:16px; padding:14px; background:#ecfdf5; border-radius:10px;">
+      <div style="color:#059669; font-weight:bold; margin-bottom:8px;">✅ បង្កើតសំឡេងរួចរាល់!</div>
+      <audio id="audioPlayer" controls style="width:100%"></audio>
+      <a id="downloadLink" class="btn-green" href="#" download="MN_Voice_Studio.mp3">⬇️ ទាញយកឯកសារ MP3</a>
+    </div>
+  </div>
+
+  <div id="pricingTab" class="card hidden">
+    <div style="background:#0f172a; color:#fff; padding:18px; border-radius:12px; margin-bottom:16px;">
+      <div style="color:#fbbf24; font-weight:bold;">កញ្ចប់សមាជិកប្រចាំខែ (VIP)</div>
+      <div style="font-size:26px; font-weight:bold; margin:6px 0;">$10.00 / ១ ខែ (30 ថ្ងៃ)</div>
+      <div style="font-size:14px; color:#cbd5e1;">✅ បង្កើតសំឡេងខ្មែរឥតកំណត់ & ទាញយក MP3 ច្បាស់ល្អ</div>
+    </div>
+
+    <div style="background:#fef2f2; border:1px solid #fecaca; padding:15px; border-radius:12px; text-align:center;">
+      <div style="color:#dc2626; font-weight:bold; font-size:17px;">ទូទាត់តាម ABA KHQR</div>
+      <p style="margin:6px 0;">ឈ្មោះគណនី៖ <b>NIMORL MAO</b><br>USD: <b>714 409 222</b> | KHR: <b>714 409 333</b></p>
+      <div style="font-size:13px; color:#475569;">លេខសម្គាល់គណនីរបស់អ្នក (ផ្ញើលេខនេះជាមួយវិក្កយបត្រមក Admin)៖</div>
+      <div class="id-box" id="myUserIdDisplay"></div>
+      <button class="btn-red" onclick="copyUserId()">📋 ចម្លងលេខ ID របស់ខ្ញុំ</button>
+    </div>
+  </div>
+
+  <div id="adminTab" class="card hidden">
+    <h3 style="margin-top:0; color:#dc2626;">🔐 ផ្ទាំងគ្រប់គ្រង Admin (អនុម័ត $10/ខែ)</h3>
+    <label>លេខ ID របស់អតិថិជន៖</label>
+    <input type="text" id="targetUserId" placeholder="ឧទាហរណ៍៖ MN-84920" />
+    <label>លេខកូដសម្ងាត់ Admin៖</label>
+    <input type="password" id="adminSecret" placeholder="បញ្ចូលលេខកូដសម្ងាត់របស់អ្នក" />
+    <button class="btn-primary" onclick="approveUser()">✅ អនុម័តបើកសិទ្ធិ 30 ថ្ងៃ</button>
+  </div>
+</div>
+
+<script>
+  const API_BASE = "https://onrender.com";
+
+  let userId = localStorage.getItem("mn_user_id");
+  if (!userId) {
+    userId = "MN-" + Math.floor(10000 + Math.random() * 90000);
+    localStorage.setItem("mn_user_id", userId);
+  }
+  document.getElementById("myUserIdDisplay").innerText = userId;
+
+  function switchTab(tab) {
+    document.getElementById("studioTab").classList.add("hidden");
+    document.getElementById("pricingTab").classList.add("hidden");
+    document.getElementById("adminTab").classList.add("hidden");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+
+    if (tab === "studio") {
+      document.getElementById("studioTab").classList.remove("hidden");
+      document.querySelectorAll(".tab-btn")[0].classList.add("active");
+    } else if (tab === "pricing") {
+      document.getElementById("pricingTab").classList.remove("hidden");
+      document.querySelectorAll(".tab-btn")[1].classList.add("active");
+    } else {
+      document.getElementById("adminTab").classList.remove("hidden");
+      document.querySelectorAll(".tab-btn")[2].classList.add("active");
+    }
+  }
+
+  function copyUserId() {
+    navigator.clipboard.writeText(userId);
+    alert("បានចម្លងលេខ ID: " + userId + " រួចរាល់! សូមផ្ញើលេខនេះជាមួយវិក្កយបត្រ ABA $10.00 មកកាន់ Admin។");
+  }
+
+  async function checkVipStatus() {
+    try {
+      const res = await fetch(`${API_BASE}/api/status/${userId}`);
+      const data = await res.json();
+      const badge = document.getElementById("statusBadge");
+      if (data.is_vip) {
+        badge.innerText = `VIP (${data.days_remaining} ថ្ងៃ)`;
+        badge.classList.add("vip");
+      }
+    } catch (e) { console.log("Checking status..."); }
+  }
+  checkVipStatus();
+
+  async function generateAudio() {
+    const text = document.getElementById("textInput").value;
+    const voice = document.getElementById("voiceSelect").value;
+    const btn = document.getElementById("genBtn");
+
+    if (!text.trim()) return alert("សូមបញ្ចូលអត្ថបទជាមុនសិន!");
+
+    btn.disabled = true;
+    btn.innerText = "⏳ កំពុងបង្កើតសំឡេង (សូមរង់ចាំបន្តិច)...";
+
+    try {
+      const res = await fetch(`${API_BASE}/api/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: userId, text: text, voice_id: voice })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.detail || "សូមទិញកញ្ចប់ $10.00/ខែ ជាមុនសិន!");
+        switchTab("pricing");
+      } else {
+        const fullAudioUrl = API_BASE + data.audio_url;
+        document.getElementById("audioPlayer").src = fullAudioUrl;
+        document.getElementById("downloadLink").href = fullAudioUrl;
+        document.getElementById("resultBox").classList.remove("hidden");
+      }
+    } catch (e) {
+      alert("Server កំពុងដំណើរការឡើងវិញ សូមចុចម្តងទៀតក្នុងរយៈពេល 30 វិនាទី!");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "▶️ បង្កើតសំឡេងឥឡូវនេះ";
+    }
+  }
+
+  async function approveUser() {
+    const targetId = document.getElementById("targetUserId").value.trim();
+    const secret = document.getElementById("adminSecret").value.trim();
+    if (!targetId || !secret) return alert("សូមបំពេញលេខ ID និងលេខកូដសម្ងាត់!");
+
+    const res = await fetch(`${API_BASE}/api/admin/approve`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-admin-key": secret },
+      body: JSON.stringify({ user_id: targetId, days: 30 })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      alert(`✅ ជោគជ័យ! បានបើកសិទ្ធិ 30 ថ្ងៃជូនគណនី ${targetId} រហូតដល់ ${data.new_expiry_date}`);
+      checkVipStatus();
+    } else {
+      alert("❌ " + (data.detail || "បរាជ័យ!"));
+    }
+  }
+</script>
+</body>
+</html>
