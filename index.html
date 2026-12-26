@@ -34,90 +34,66 @@
   </style>
 </head>
 <body>
-
 <div class="header">
   <h1>🎙️ MN Voice Studio</h1>
   <span id="statusBadge" class="badge-free">កំពុងពិនិត្យ...</span>
 </div>
-
 <div class="tabs">
   <div class="tab active" onclick="switchTab('studio', this)">ស្ទូឌីយោ (Studio)</div>
   <div class="tab" onclick="switchTab('vip', this)">កញ្ចប់ $10/ខែ</div>
   <div class="tab" onclick="switchTab('admin', this)">Admin</div>
 </div>
-
 <div class="container">
   <div id="tab-studio" class="card">
     <h3 style="margin-top:0;">បម្លែងអត្ថបទទៅជាសំឡេងខ្មែរ</h3>
     <label>សរសេរអត្ថបទខ្មែរ៖</label>
     <textarea id="ttsText" rows="5" placeholder="សូមសរសេរ ឬបិទភ្ជាប់ (Paste) អត្ថបទខ្មែរនៅទីនេះ..."></textarea>
-
     <label>ជ្រើសរើសសំឡេងខ្មែរ៖</label>
     <select id="voiceSelect">
       <option value="sokha">🎙️ MN សំឡេងប្រុស (ច្បាស់ ធម្មជាតិ)</option>
       <option value="bopha">🎙️ MN សំឡេងស្រី (ស្រស់ស្រាយ រស់រវើក)</option>
     </select>
-
     <button id="generateBtn" class="btn btn-primary" onclick="generateVoice()">▶️ បង្កើតសំឡេងឥឡូវនេះ</button>
-
     <div id="resultBox" class="result-box hidden">
       <div style="color:#16a34a; font-weight:bold; margin-bottom:6px;">✅ បង្កើតសំឡេងបានជោគជ័យ!</div>
       <audio id="audioPlayer" controls></audio>
-      <a id="downloadLink" href="#" download="MN_Voice_Studio.mp3" style="text-decoration:none;">
-        <button class="btn btn-green">⬇️ ទាញយកឯកសារ MP3</button>
-      </a>
+      <a id="downloadLink" href="#" download="MN_Voice_Studio.mp3" style="text-decoration:none;"><button class="btn btn-green">⬇️ ទាញយកឯកសារ MP3</button></a>
     </div>
   </div>
-
   <div id="tab-vip" class="card hidden">
     <h3 style="margin-top:0;">ទិញកញ្ចប់សមាជិក VIP ($10.00 / ៣០ ថ្ងៃ)</h3>
     <div class="qr-box">
       <div style="color:#dc2626; font-weight:bold; font-size:17px;">ទូទាត់តាម ABA KHQR</div>
-      <img src="aba_mobile_1798315441416.png" alt="ABA KHQR" style="width:230px; max-width:100%; border-radius:12px; margin:12px auto; display:block; border:2px solid #dc2626; box-shadow:0 4px 12px rgba(220,38,38,0.15);">
+      <img src="aba_mobile_1798315441416.png" alt="ABA KHQR" style="width:230px; max-width:100%; border-radius:12px; margin:12px auto; display:block; border:2px solid #dc2626;">
       <div style="font-size:15px; font-weight:bold;">ឈ្មោះគណនី៖ NIMORL MAO</div>
       <div style="font-size:15px; font-weight:bold; color:#0f172a; margin-top:2px;">លេខគណនី USD៖ 714 409 222</div>
       <div style="color:#dc2626; font-size:19px; font-weight:bold; margin-top:4px;">ចំនួនទឹកប្រាក់៖ $10.00 / ខែ</div>
-
       <div class="btn-row">
-        <a href="aba_mobile_1798315441416.png" download="ABA_KHQR_NIMORL_MAO.png" style="text-decoration:none;">
-          <button class="btn btn-red" type="button">⬇️ Save រូប QR</button>
-        </a>
+        <a href="aba_mobile_1798315441416.png" download="ABA_KHQR_NIMORL_MAO.png" style="text-decoration:none;"><button class="btn btn-red" type="button">⬇️ Save រូប QR</button></a>
         <button class="btn btn-outline" type="button" onclick="copyAbaAccount()">📋 Copy លេខ ABA</button>
       </div>
     </div>
-
     <label>លេខសម្គាល់ ID របស់អ្នក (ផ្ញើទៅ Admin ក្រោយបង់ប្រាក់)៖</label>
     <div id="userIdDisplay" class="id-box">MN-00000</div>
     <button class="btn btn-outline" onclick="copyUserId()">📋 ចម្លងលេខ ID របស់ខ្ញុំ</button>
-    <p style="font-size:13px; color:#64748b; margin-top:12px; line-height:1.5;">
-      បន្ទាប់ពីស្កេន ឬផ្ទេរប្រាក់ $10.00 រួចរាល់ សូមចុចចម្លង «លេខ ID» ខាងលើ ផ្ញើមកកាន់ Admin ជាមួយវិក្កយបត្រ ដើម្បីបើកសិទ្ធិប្រើប្រាស់ ៣០ ថ្ងៃភ្លាមៗ។
-    </p>
+    <p style="font-size:13px; color:#64748b; margin-top:12px; line-height:1.5;">បន្ទាប់ពីស្កេន ឬផ្ទេរប្រាក់ $10.00 រួចរាល់ សូមចុចចម្លង «លេខ ID» ខាងលើ ផ្ញើមកកាន់ Admin ជាមួយវិក្កយបត្រ ដើម្បីបើកសិទ្ធិប្រើប្រាស់ ៣០ ថ្ងៃភ្លាមៗ។</p>
   </div>
-
   <div id="tab-admin" class="card hidden">
     <h3 style="margin-top:0;">ផ្ទាំងគ្រប់គ្រង Admin (បើកសិទ្ធិ VIP)</h3>
     <label>លេខកូដសម្ងាត់ Admin៖</label>
     <input type="password" id="adminSecret" placeholder="បញ្ចូលលេខកូដសម្ងាត់ Admin...">
-
     <button class="btn btn-primary" onclick="activateOwnerFree()">👑 បើកសិទ្ធិ Admin ប្រើសេរី (១០ ឆ្នាំ)</button>
     <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0;">
-
     <label>លេខ ID របស់អតិថិជន (ឧទាហរណ៍៖ MN-82647)៖</label>
     <input type="text" id="adminTargetId" placeholder="បញ្ចូលលេខ ID អតិថិជន...">
-
     <button class="btn btn-green" onclick="approveVip(30)">✅ អនុម័តបើកសិទ្ធិអតិថិជន 30 ថ្ងៃ</button>
   </div>
 </div>
-
 <script>
   const API_BASE = "https://onrender.com";
   let userId = localStorage.getItem("mn_voice_user_id");
-  if (!userId) {
-    userId = "MN-" + Math.floor(10000 + Math.random() * 90000);
-    localStorage.setItem("mn_voice_user_id", userId);
-  }
+  if (!userId) { userId = "MN-" + Math.floor(10000 + Math.random() * 90000); localStorage.setItem("mn_voice_user_id", userId); }
   document.getElementById("userIdDisplay").innerText = userId;
-
   function switchTab(tabName, el) {
     document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
     el.classList.add("active");
@@ -126,78 +102,47 @@
     document.getElementById("tab-admin").classList.add("hidden");
     document.getElementById("tab-" + tabName).classList.remove("hidden");
   }
-
-  function copyUserId() {
-    navigator.clipboard.writeText(userId);
-    alert("បានចម្លងលេខ ID៖ " + userId);
-  }
-
-  function copyAbaAccount() {
-    navigator.clipboard.writeText("714409222");
-    alert("បានចម្លងលេខគណនី ABA៖ 714409222 (NIMORL MAO)");
-  }
-
+  function copyUserId() { navigator.clipboard.writeText(userId); alert("បានចម្លងលេខ ID៖ " + userId); }
+  function copyAbaAccount() { navigator.clipboard.writeText("714409222"); alert("បានចម្លងលេខគណនី ABA៖ 714409222 (NIMORL MAO)"); }
   async function checkVipStatus() {
     const badge = document.getElementById("statusBadge");
     try {
       const res = await fetch(API_BASE + "/api/status/" + userId);
       const data = await res.json();
-      if (data.is_vip) {
-        badge.className = "badge-vip";
-        badge.innerText = data.days_remaining > 1000 ? "ADMIN (ឥតកំណត់)" : "VIP (" + data.days_remaining + " ថ្ងៃ)";
-      } else {
-        badge.className = "badge-free";
-        badge.innerText = "មិនទាន់ទិញកញ្ចប់";
-      }
-    } catch (e) {
-      badge.className = "badge-free";
-      badge.innerText = "កំពុងភ្ជាប់ Server...";
-    }
+      if (data.is_vip) { badge.className = "badge-vip"; badge.innerText = data.days_remaining > 1000 ? "ADMIN (ឥតកំណត់)" : "VIP (" + data.days_remaining + " ថ្ងៃ)"; }
+      else { badge.className = "badge-free"; badge.innerText = "មិនទាន់ទិញកញ្ចប់"; }
+    } catch (e) { badge.className = "badge-free"; badge.innerText = "កំពុងភ្ជាប់ Server..."; }
   }
-
   async function generateVoice() {
     const text = document.getElementById("ttsText").value.trim();
     const voiceId = document.getElementById("voiceSelect").value;
     const btn = document.getElementById("generateBtn");
-
     if (!text) return alert("សូមសរសេរអត្ថបទជាមុនសិន!");
-
-    btn.disabled = true;
-    btn.innerText = "⏳ កំពុងបង្កើតសំឡេង...";
-
+    btn.disabled = true; btn.innerText = "⏳ កំពុងបង្កើតសំឡេង...";
     try {
-      const res = await fetch(API_BASE + "/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: userId, text: text, voice_id: voiceId })
-      });
+      const res = await fetch(API_BASE + "/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user_id: userId, text: text, voice_id: voiceId }) });
       const data = await res.json();
-      if (!res.ok) {
-        alert(data.detail || "មានបញ្ហាក្នុងការបង្កើតសំឡេង!");
-      } else {
+      if (!res.ok) { alert(data.detail || "មានបញ្ហាក្នុងការបង្កើតសំឡេង!"); }
+      else {
         const fullAudioUrl = API_BASE + data.audio_url;
         document.getElementById("audioPlayer").src = fullAudioUrl;
         document.getElementById("downloadLink").href = fullAudioUrl;
         document.getElementById("resultBox").classList.remove("hidden");
       }
-    } catch (e) {
-      alert("មិនអាចភ្ជាប់ទៅកាន់ Server បានទេ សូមរង់ចាំ ៣០ វិនាទី រួចសាកល្បងម្តងទៀត!");
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "▶️ បង្កើតសំឡេងឥឡូវនេះ";
-    }
+    } catch (e) { alert("មិនអាចភ្ជាប់ទៅកាន់ Server បានទេ សូមរង់ចាំ ៣០ វិនាទី រួចសាកល្បងម្តងទៀត!"); }
+    finally { btn.disabled = false; btn.innerText = "▶️ បង្កើតសំឡេងឥឡូវនេះ"; }
   }
-
   async function activateOwnerFree() {
     const secret = document.getElementById("adminSecret").value.trim();
     if (!secret) return alert("សូមបញ្ចូលលេខកូដសម្ងាត់ Admin!");
     await sendApprove(userId, 3650, secret);
   }
-
   async function approveVip(days) {
     const targetId = document.getElementById("adminTargetId").value.trim();
     const secret = document.getElementById("adminSecret").value.trim();
     if (!targetId || !secret) return alert("សូមបញ្ចូលលេខ ID និងលេខកូដសម្ងាត់!");
     await sendApprove(targetId, days, secret);
   }
-
+  async function sendApprove(targetId, days, secret) {
+    try {
+      const res = await fetch(API_BASE + "/api/admin/approve", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Key": secret }, body: JSON.stringify({ user_id: targetId, days: days }) });
