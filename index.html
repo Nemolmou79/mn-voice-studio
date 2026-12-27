@@ -6,115 +6,191 @@
   <title>MN Voice Studio</title>
   <style>
     * { box-sizing: border-box; font-family: 'Khmer OS Battambang', system-ui, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; }
-    .header { background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
-    .header h1 { margin: 0; font-size: 18px; }
-    .badge-free { background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: bold; }
-    .badge-vip { background: #16a34a; color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: bold; }
-    .tabs { display: flex; background: #fff; border-bottom: 1px solid #e2e8f0; }
-    .tab { flex: 1; text-align: center; padding: 12px 8px; font-size: 14px; font-weight: bold; color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; }
-    .tab.active { color: #0f172a; border-bottom-color: #eab308; }
-    .container { max-width: 600px; margin: 16px auto; padding: 0 12px; }
-    .card { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
-    textarea, select, input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin-bottom: 12px; }
-    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
-    .btn-primary { background: #0f172a; color: #facc15; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; padding-bottom: 75px; }
+    .header { background: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 20; }
+    .badge-free { background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: bold; }
+    .badge-vip { background: #16a34a; color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: bold; }
+    .lang-btn { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .container { max-width: 600px; margin: 14px auto; padding: 0 12px; }
+    .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 14px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 13px; }
+    textarea, select, input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin-bottom: 12px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: #e11d48; color: #fff; }
+    .btn-dark { background: #0f172a; color: #facc15; }
     .btn-green { background: #16a34a; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; }
     .btn-blue { background: #0284c7; color: #fff; }
     .btn-outline { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
-    .hidden { display: none; }
-    .qr-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 16px; }
-    .id-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 12px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin: 10px 0; }
-    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-row > * { flex: 1; margin-bottom: 0; }
-    .ai-box { background: #f0f9ff; border: 1px solid #bae6fd; padding: 12px; border-radius: 12px; margin-bottom: 14px; }
-    .user-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; width: auto; margin: 0; }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 5px 10px; border-radius: 99px; font-size: 12px; cursor: pointer; }
+    .voice-card { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; }
+    .voice-card.active { border-color: #e11d48; background: #fff1f2; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0; display: flex; padding: 6px 0; z-index: 30; }
+    .nav-item { flex: 1; text-align: center; font-size: 11px; color: #64748b; cursor: pointer; padding: 4px 0; }
+    .nav-item.active { color: #e11d48; font-weight: bold; }
+    .sidebar-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40; }
+    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; background: #fff; z-index: 50; padding: 16px; overflow-y: auto; }
+    .side-item { padding: 11px 10px; border-radius: 10px; font-size: 14px; cursor: pointer; }
+    .plan-box { border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .plan-box.selected { border-color: #e11d48; background: #fff1f2; }
   </style>
 </head>
 <body>
 <div class="header">
-  <h1>🎙️ MN Voice Studio</h1>
-  <span id="badge" class="badge-free">កំពុងពិនិត្យ...</span>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button onclick="toggleSide(true)" style="background:none;border:none;font-size:20px;cursor:pointer;">☰</button>
+    <b style="font-size:16px;">🎙️ MN Voice Studio</b>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <span id="badge" class="badge-free">Free</span>
+  </div>
 </div>
-<div class="tabs">
-  <div class="tab active" onclick="go('studio', this)">ស្ទូឌីយោ (Studio)</div>
-  <div class="tab" onclick="go('vip', this)">កញ្ចប់ $10/ខែ</div>
-  <div class="tab" onclick="go('admin', this)">Admin</div>
+<div id="sideBg" class="sidebar-bg hidden" onclick="toggleSide(false)"></div>
+<div id="sidebar" class="sidebar hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <b style="font-size:17px;">🎙️ MN Studio</b>
+    <button onclick="toggleSide(false)" style="background:none;border:none;font-size:18px;">✕</button>
+  </div>
+  <div class="side-item" onclick="nav('studio');toggleSide(false)">🎙️ បង្កើតអត្ថបទទៅជាសំឡេង</div>
+  <div class="side-item" onclick="nav('clone');toggleSide(false)">🧬 ក្លូនសំឡេងរបស់អ្នក</div>
+  <div class="side-item" onclick="nav('history');toggleSide(false)">🕒 ប្រវត្តិសំឡេង</div>
+  <div class="side-item" onclick="nav('voices');toggleSide(false)">🗣️ បញ្ជីតួអង្គសំឡេងទាំងអស់</div>
+  <div class="side-item" onclick="nav('pro');toggleSide(false)">👑 ដំឡើងទៅ Pro (ABA KHQR)</div>
+  <div class="side-item" onclick="nav('admin');toggleSide(false)">⚙️ ផ្ទាំងគ្រប់គ្រង Admin</div>
+  <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0;">
+  <div class="side-item" onclick="sendTelegram()">✈️ ជំនួយ & ទាក់ទង Admin</div>
+</div><div class="container">
+  <div id="page-studio">
+    <div class="card">
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn btn-outline" style="margin:0;justify-content:space-between;" onclick="nav('voices')">
+          <span id="selectedVoiceLabel">🎙️ MN សំឡេងប្រុស</span>
+          <span>▼</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="playSample(currentVoice)" style="padding:11px;">▶️ ស្តាប់គំរូ</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <b style="font-size:13px;">អត្ថបទសម្រាប់អាន</b>
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('srtFile').click()">📄 នាំចូល SRT</button>
+          <input type="file" id="srtFile" accept=".srt,.txt" class="hidden" onchange="importSRT(this)">
+          <button class="btn btn-outline btn-sm" onclick="insertPause()">⏸️ ឈប់បង្អង់</button>
+        </div>
+      </div>
+      <textarea id="txt" rows="5" oninput="countChar()" placeholder="សរសេរអត្ថបទខ្មែរ ឬចុចអត្ថបទគំរូខាងក្រោម..."></textarea>
+      <div class="chips">
+        <span class="chip" onclick="setSample('សួស្តី! ស្វាគមន៍មកកាន់ អឹមអ៊ិន វ៉យ ស្ទូឌីយោ! នេះគឺជាសំឡេងខ្មែរធម្មជាតិ។')">🇰🇭 ខ្មែរ</span>
+        <span class="chip" onclick="setSample('Hello! Welcome to MN Voice Studio.')">🇺🇸 English</span>
+        <span class="chip" onclick="setSample('ព័ត៌មានថ្មីៗប្រចាំថ្ងៃ! ទីផ្សារហិរញ្ញវត្ថុមានការប្រែប្រួលគួរឱ្យកត់សម្គាល់។')">📰 ព័ត៌មាន</span>
+        <span class="chip" onclick="setSample('កាលពីព្រេងនាយ មានបុរសម្នាក់មានប្រាជ្ញាឈ្លាសវៃ និងចិត្តសប្បុរស។')">📖 រឿងនិទាន</span>
+        <span class="chip" onclick="setSample('ចង់ជួញដូរទីផ្សារហិរញ្ញវត្ថុប្រកបដោយទំនុកចិត្ត សូមទាក់ទងមកកាន់ ធីម អឹមអ៊ិន ឥឡូវនេះ!')">📢 ផ្សាយពាណិជ្ជកម្ម</span>
+      </div>
+      <div class="row" style="background:#f0f9ff;padding:8px;border-radius:10px;margin-bottom:12px;">
+        <input type="text" id="aiTopic" placeholder="✨ ឱ្យ AI សរសេរអត្ថបទ (វាយប្រធានបទ)..." style="margin:0;flex:2;padding:8px;">
+        <button id="aiBtn" class="btn btn-blue btn-sm" onclick="aiWrite()" style="padding:9px 12px;">✨ សរសេរ</button>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <div>
+          <label>ល្បឿននិយាយ៖</label>
+          <select id="rate" style="margin:0;padding:8px;">
+            <option value="-15%">🐢 យឺត (0.85x)</option>
+            <option value="+0%" selected>⚡ ធម្មតា (1.0x)</option>
+            <option value="+15%">🚀 លឿន (1.15x)</option>
+          </select>
+        </div>
+        <div style="text-align:right;">
+          <label>ចំនួនតួអក្សរ៖</label>
+          <span id="charCount" style="font-size:13px;font-weight:bold;color:#e11d48;">0 / 1,000</span>
+        </div>
+      </div>
+      <button id="genBtn" class="btn btn-primary" onclick="gen()">▶️ បង្កើតសំឡេងឥឡូវនេះ</button>
+      <div id="resBox" class="hidden" style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:12px;margin-top:10px;">
+        <div style="color:#16a34a;font-weight:bold;margin-bottom:6px;">✅ សំឡេងរួចរាល់!</div>
+        <audio id="player" controls style="width:100%;margin-bottom:8px;"></audio>
+        <a id="dlLink" href="#" download="MN_Voice_Studio.mp3" class="hidden" style="text-decoration:none;"><button class="btn btn-green" style="margin:0;">⬇️ ទាញយក MP3 ឥឡូវនេះ</button></a>
+        <button id="lockDlBtn" class="btn btn-dark" style="margin:0;" onclick="nav('pro')">🔒 ទាញយកជាមួយ Pro</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <b>សំឡេងថ្មីៗ</b>
+        <span style="font-size:12px;color:#e11d48;cursor:pointer;" onclick="nav('history')">មើលប្រវត្តិ ›</span>
+      </div>
+      <div id="recentList" style="font-size:13px;color:#64748b;">មិនទាន់មានប្រវត្តិសំឡេងនៅឡើយទេ</div>
+    </div>
+  </div>
+  <div id="page-voices" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;">ជ្រើសរើសតួអង្គសំឡេងខ្មែរ</h3>
+      <button class="btn btn-primary btn-sm" onclick="nav('clone')" style="margin-bottom:12px;">🎙️ ថត / ក្លូនសំឡេងផ្ទាល់ខ្លួន</button>
+      <b style="display:block;margin:10px 0 6px;font-size:13px;color:#64748b;">សំឡេងស្តង់ដារ & ចរិតតួអង្គ (១២ សំឡេង)</b>
+      <div id="builtInVoices"></div>
+    </div>
+  </div>  <div id="page-clone" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;">🧬 ក្លូនសំឡេងផ្ទាល់ខ្លួន</h3>
+      <p style="font-size:13px;color:#64748b;">ថតសំឡេងនិយាយច្បាស់ៗ ១៥–៣០ វិនាទី ឬ Upload ឯកសារសំឡេង ដើម្បីបង្កើតសំឡេងថ្មី។</p>
+      <label>ឈ្មោះសំឡេងថ្មី៖</label>
+      <input type="text" id="cloneName" placeholder="ឧទាហរណ៍៖ សំឡេងនិទានរឿង...">
+      <div class="row" style="margin-bottom:12px;">
+        <button id="recBtn" class="btn btn-primary" onclick="toggleRecord()">🎙️ ថតសំឡេងផ្ទាល់</button>
+        <button class="btn btn-outline" onclick="document.getElementById('cloneFile').click()">⬆️ ផ្ទុកឯកសារ</button>
+        <input type="file" id="cloneFile" accept="audio/*" class="hidden" onchange="handleCloneFile(this)">
+      </div>
+      <div id="recStatus" style="font-size:13px;color:#e11d48;font-weight:bold;text-align:center;"></div>
+    </div>
+  </div>
+  <div id="page-history" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;">🕒 ប្រវត្តិសំឡេង</h3>
+      <div id="fullHistoryList">មិនទាន់មានប្រវត្តិទេ</div>
+    </div>
+  </div>
+  <div id="page-pro" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;text-align:center;">👑 ដំឡើងទៅ Pro</h3>
+      <div class="plan-box selected" onclick="selectPlan(this, '$6.99 (Starter)')"><div><b>Starter</b><br><span style="font-size:12px;color:#64748b;">80 ក្រេឌីត / ខែ</span></div><b style="color:#e11d48;">$6.99</b></div>
+      <div class="plan-box" onclick="selectPlan(this, '$11.99 (Studio)')"><div><b>Studio</b><br><span style="font-size:12px;color:#64748b;">140 ក្រេឌីត / ខែ</span></div><b style="color:#e11d48;">$11.99</b></div>
+      <div class="plan-box" onclick="selectPlan(this, '$19.99 (Studio Plus)')"><div><b>Studio Plus</b><br><span style="font-size:12px;color:#64748b;">235 ក្រេឌីត / ខែ</span></div><b style="color:#e11d48;">$19.99</b></div>
+      <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:14px;text-align:center;margin:12px 0;">
+        <b style="color:#dc2626;">ទូទាត់តាម ABA KHQR</b>
+        <img src="aba_mobile_1798315441416.png" style="width:210px;max-width:100%;border-radius:12px;margin:10px auto;display:block;border:2px solid #dc2626;">
+        <div style="font-weight:bold;font-size:14px;">គណនី៖ NIMORL MAO | USD: 714 409 222</div>
+        <div class="row" style="margin-top:10px;">
+          <a href="aba_mobile_1798315441416.png" download="ABA_KHQR_NIMORL_MAO.png" style="text-decoration:none;"><button class="btn btn-primary" style="margin:0;">⬇️ Save រូប QR</button></a>
+          <button class="btn btn-outline" style="margin:0;" onclick="copyAba()">📋 Copy លេខ ABA</button>
+        </div>
+      </div>
+      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:10px;text-align:center;font-weight:bold;margin-bottom:8px;">ID៖ <span id="uidBox">MN-00000</span></div>
+      <button class="btn btn-blue" onclick="sendTelegram()">✈️ បន្តជាមួយ ABA KHQR & ផ្ញើទៅ Telegram</button>
+    </div>
+  </div>
+  <div id="page-admin" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;">⚙️ ផ្ទាំងគ្រប់គ្រង Admin</h3>
+      <input type="password" id="sec" placeholder="បញ្ចូលលេខកូដសម្ងាត់ Admin...">
+      <button class="btn btn-dark" onclick="vip(uid, 3650)">👑 បើកសិទ្ធិ Admin ប្រើសេរី (១០ ឆ្នាំ)</button>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;">
+      <input type="text" id="tid" placeholder="បញ្ចូលលេខ ID អតិថិជន...">
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn btn-green" onclick="vip(document.getElementById('tid').value.trim(), 30)">✅ បើក 30 ថ្ងៃ</button>
+        <button class="btn btn-outline" onclick="loadUsers()">📋 បញ្ជីភ្ញៀវ VIP</button>
+      </div>
+      <div id="userList"></div>
+    </div>
+  </div>
 </div>
-<div class="container">
-  <div id="tab-studio" class="card">
-    <h3 style="margin-top:0;">បម្លែងអត្ថបទទៅជាសំឡេងខ្មែរ</h3>
-    <div class="ai-box">
-      <label style="color:#0369a1;">✨ ឱ្យ AI ជួយសរសេរអត្ថបទនិយាយស្វ័យប្រវត្តិ៖</label>
-      <div class="btn-row" style="margin-top:0;">
-        <input type="text" id="aiTopic" placeholder="វាយប្រធានបទ (ឧ. លក់ឡេ, SuperFin)..." style="margin-bottom:0; flex:2;">
-        <button id="aiBtn" class="btn btn-blue" type="button" onclick="aiWrite()" style="flex:1;">✨ សរសេរ</button>
-      </div>
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <label>សរសេរអត្ថបទខ្មែរ៖</label>
-      <span id="charCount" style="font-size:12px; color:#64748b;">0 / 50,000</span>
-    </div>
-    <textarea id="txt" rows="5" oninput="countChar()" placeholder="សូមសរសេរ ឬ Paste អត្ថបទខ្មែរនៅទីនេះ..."></textarea>
-    <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
-      <div>
-        <label>ជ្រើសរើសសំឡេង៖</label>
-        <select id="voice" style="margin-bottom:0;">
-          <option value="sokha">🎙️ MN សំឡេងប្រុស</option>
-          <option value="bopha">🎙️ MN សំឡេងស្រី</option>
-        </select>
-      </div>
-      <div>
-        <label>ល្បឿននិយាយ៖</label>
-        <select id="rate" style="margin-bottom:0;">
-          <option value="-15%">🐢 យឺត (0.85x)</option>
-          <option value="+0%" selected>⚡ ធម្មតា (1.0x)</option>
-          <option value="+15%">🚀 លឿន (1.15x)</option>
-        </select>
-      </div>
-    </div>
-    <button id="demoBtn" class="btn btn-outline" type="button" onclick="gen(true)">🎧 ស្តាប់សំឡេងគំរូ (ហ្វ្រី)</button>
-    <button id="genBtn" class="btn btn-primary" type="button" onclick="gen(false)">▶️ បង្កើតសំឡេងពេញលេញឥឡូវនេះ</button>
-    <div id="resBox" class="hidden" style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px; margin-top:10px;">
-      <div style="color:#16a34a; font-weight:bold; margin-bottom:6px;">✅ បង្កើតសំឡេងបានជោគជ័យ!</div>
-      <audio id="player" controls style="width:100%; margin:8px 0;"></audio>
-      <a id="dlLink" href="#" download="MN_Voice.mp3" style="text-decoration:none;"><button class="btn btn-green">⬇️ ទាញយកឯកសារ MP3</button></a>
-    </div>
-  </div>
-  <div id="tab-vip" class="card hidden">
-    <h3 style="margin-top:0;">ទិញកញ្ចប់សមាជិក VIP ($10.00 / ៣០ ថ្ងៃ)</h3>
-    <div class="qr-box">
-      <div style="color:#dc2626; font-weight:bold; font-size:17px;">ទូទាត់តាម ABA KHQR</div>
-      <img src="aba_mobile_1798315441416.png" style="width:230px; max-width:100%; border-radius:12px; margin:12px auto; display:block; border:2px solid #dc2626;">
-      <div style="font-weight:bold;">ឈ្មោះគណនី៖ NIMORL MAO</div>
-      <div style="font-weight:bold; margin-top:2px;">លេខគណនី USD៖ 714 409 222</div>
-      <div style="color:#dc2626; font-size:19px; font-weight:bold; margin-top:4px;">ចំនួនទឹកប្រាក់៖ $10.00 / ខែ</div>
-      <div class="btn-row">
-        <a href="aba_mobile_1798315441416.png" download="ABA_KHQR_NIMORL_MAO.png" style="text-decoration:none;"><button class="btn btn-red" type="button">⬇️ Save រូប QR</button></a>
-        <button class="btn btn-outline" type="button" onclick="copyAba()">📋 Copy លេខ ABA</button>
-      </div>
-    </div>
-    <label>លេខសម្គាល់ ID របស់អ្នក៖</label>
-    <div id="uidBox" class="id-box">MN-00000</div>
-    <button class="btn btn-outline" onclick="copyId()">📋 ចម្លងលេខ ID របស់ខ្ញុំ</button>
-    <button class="btn btn-blue" onclick="sendTelegram()">✈️ ផ្ញើលេខ ID & វិក្កយបត្រទៅ Telegram Admin</button>
-  </div>
-  <div id="tab-admin" class="card hidden">
-    <h3 style="margin-top:0;">ផ្ទាំងគ្រប់គ្រង Admin</h3>
-    <label>លេខកូដសម្ងាត់ Admin៖</label>
-    <input type="password" id="sec" placeholder="បញ្ចូលលេខកូដសម្ងាត់ Admin...">
-    <button class="btn btn-primary" onclick="vip(uid, 3650)">👑 បើកសិទ្ធិ Admin ប្រើសេរី (១០ ឆ្នាំ)</button>
-    <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
-    <label>លេខ ID របស់អតិថិជន៖</label>
-    <input type="text" id="tid" placeholder="បញ្ចូលលេខ ID អតិថិជន...">
-    <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
-      <button class="btn btn-green" onclick="vip(document.getElementById('tid').value.trim(), 30)">✅ បើក 30 ថ្ងៃ</button>
-      <button class="btn btn-outline" onclick="loadUsers()">📋 មើលបញ្ជីភ្ញៀវ VIP</button>
-    </div>
-    <div id="userList"></div>
-  </div>
+<div class="bottom-nav">
+  <div class="nav-item active" id="nav-studio" onclick="nav('studio')"><div style="font-size:18px;">🎙️</div>អត្ថបទ</div>
+  <div class="nav-item" id="nav-history" onclick="nav('history')"><div style="font-size:18px;">🕒</div>ប្រវត្តិ</div>
+  <div class="nav-item" id="nav-clone" onclick="nav('clone')"><div style="font-size:18px;">🧬</div>ក្លូនសំឡេង</div>
+  <div class="nav-item" id="nav-voices" onclick="nav('voices')"><div style="font-size:18px;">🗣️</div>សំឡេង</div>
+  <div class="nav-item" id="nav-pro" onclick="nav('pro')"><div style="font-size:18px;">👑</div>អ្នកប្រើ</div>
 </div>
 <script>
   const API = "https://" + "mn-voice-backend" + ".onrender.com";
@@ -122,91 +198,49 @@
   let uid = localStorage.getItem("mn_voice_user_id") || ("MN-" + Math.floor(10000 + Math.random() * 90000));
   localStorage.setItem("mn_voice_user_id", uid);
   document.getElementById("uidBox").innerText = uid;
-
-  function go(t, el) {
-    document.querySelectorAll(".tab").forEach(function(x) { x.classList.remove("active"); });
-    el.classList.add("active");
-    ["studio", "vip", "admin"].forEach(function(id) { document.getElementById("tab-" + id).classList.toggle("hidden", id !== t); });
+  let isVip = false, currentVoice = "mn_male", selectedPlanText = "$6.99 (Starter)", historyItems = JSON.parse(localStorage.getItem("mn_voice_history") || "[]");
+  const VOICES = [
+    { id: "mn_male", name: "MN សំឡេងប្រុស", desc: "សំឡេងផ្ទាល់ខ្លួន - ច្បាស់ ធម្មជាតិ" },
+    { id: "mn_female", name: "MN សំឡេងស្រី", desc: "សំឡេងផ្ទាល់ខ្លួន - ស្រស់ស្រាយ" },
+    { id: "piseth", name: "ពិសិដ្ឋ", desc: "សំឡេងខ្មែរ - បុរសស្តង់ដារ" },
+    { id: "sophea", name: "សុភា", desc: "សំឡេងខ្មែរ - នារីសុភាព" },
+    { id: "kunthea", name: "គន្ធា", desc: "សំឡេងខ្មែរ - នារីទន់ភ្លន់" },
+    { id: "bopha", name: "បុប្ផា", desc: "ស្រី - រីករាយ រស់រវើក" },
+    { id: "dara", name: "ដារ៉ា", desc: "ប្រុស - ធ្ងន់មាំ មានទំនុកចិត្ត" },
+    { id: "narrator", name: "អ្នកនិទានរឿង", desc: "ប្រុស - និទានរឿង & ឯកសារ" },
+    { id: "powerful_m", name: "បុរសមានអំណាច", desc: "ប្រុស - ផ្សាយពាណិជ្ជកម្ម" },
+    { id: "powerful_f", name: "នារីមានអំណាច", desc: "ស្រី - ព័ត៌មាន & បទបង្ហាញ" },
+    { id: "young_m", name: "យុវជន", desc: "ប្រុស - ស្វាហាប់ ទាន់សម័យ" },
+    { id: "young_f", name: "យុវតី", desc: "ស្រី - ស្រស់ថ្លា យុវវ័យ" }
+  ];
+  function renderVoices() {
+    document.getElementById("builtInVoices").innerHTML = VOICES.map(v => `<div class="voice-card ${v.id===currentVoice?'active':''}"><div onclick="pickVoice('${v.id}','${v.name}')" style="flex:1;cursor:pointer;"><b>${v.name}</b><br><span style="font-size:12px;color:#64748b;">${v.desc}</span></div><button class="btn btn-outline btn-sm" onclick="playSample('${v.id}')">▶️ ស្តាប់</button></div>`).join("");
   }
-  function countChar() { document.getElementById("charCount").innerText = document.getElementById("txt").value.length.toLocaleString() + " / 50,000"; }
-  function copyId() { navigator.clipboard.writeText(uid); alert("បានចម្លងលេខ ID៖ " + uid); }
+  function pickVoice(id, name) { currentVoice = id; document.getElementById("selectedVoiceLabel").innerText = "🎙️ " + name; renderVoices(); nav("studio"); }
+  function nav(p) { ["studio","voices","clone","history","pro","admin"].forEach(x => { document.getElementById("page-"+x).classList.toggle("hidden", x!==p); const n=document.getElementById("nav-"+x); if(n) n.classList.toggle("active", x===p); }); }
+  function toggleSide(s) { document.getElementById("sideBg").classList.toggle("hidden", !s); document.getElementById("sidebar").classList.toggle("hidden", !s); }
+  function toggleLang() { const b = document.getElementById("langBtn"); b.innerText = b.innerText==="EN"?"ខ្មែរ":"EN"; }
+  function setSample(t) { document.getElementById("txt").value = t; countChar(); }
+  function insertPause() { document.getElementById("txt").value += " [pause:1s] "; countChar(); }
+  function countChar() { document.getElementById("charCount").innerText = document.getElementById("txt").value.length.toLocaleString() + " / " + (isVip?"50,000":"1,000"); }
+  function importSRT(inp) { const f = inp.files[0]; if(!f) return; const r = new FileReader(); r.onload = e => { document.getElementById("txt").value = e.target.result.replace(/\d+\r?\n\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}\r?\n/g,"").trim(); countChar(); }; r.readAsText(f); }
+  function selectPlan(el, l) { document.querySelectorAll(".plan-box").forEach(x => x.classList.remove("selected")); el.classList.add("selected"); selectedPlanText = l; }
   function copyAba() { navigator.clipboard.writeText("714409222"); alert("បានចម្លងលេខគណនី ABA៖ 714409222"); }
-  function sendTelegram() {
-    const msg = encodeURIComponent("សួស្តី Admin! ខ្ញុំបានបង់ប្រាក់ $10.00 សម្រាប់ MN Voice Studio រួចហើយ។ នេះជាលេខ ID របស់ខ្ញុំ៖ " + uid);
-    window.open("https://" + "t.me/" + TG_USER + "?text=" + msg, "_blank");
-  }
-
-  async function status() {
-    const b = document.getElementById("badge");
-    try {
-      const r = await fetch(API + "/api/status/" + uid);
-      const d = await r.json();
-      b.className = d.is_vip ? "badge-vip" : "badge-free";
-      b.innerText = d.is_vip ? (d.days_remaining > 1000 ? "ADMIN (ឥតកំណត់)" : "VIP (" + d.days_remaining + " ថ្ងៃ)") : "មិនទាន់ទិញកញ្ចប់";
-    } catch (e) { b.innerText = "កំពុងភ្ជាប់ Server..."; }
-  }
-
-  async function aiWrite() {
-    const topic = document.getElementById("aiTopic").value.trim();
-    const btn = document.getElementById("aiBtn");
-    if (!topic) return alert("សូមវាយប្រធានបទជាមុនសិន!");
-    btn.disabled = true; btn.innerText = "⏳...";
-    try {
-      const r = await fetch(API + "/api/ai-write", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user_id: uid, topic: topic }) });
-      const d = await r.json();
-      if (!r.ok) alert(d.detail || "មានបញ្ហា!");
-      else { document.getElementById("txt").value = d.script; countChar(); }
-    } catch (e) { alert("មិនអាចភ្ជាប់ AI បានទេ!"); }
-    finally { btn.disabled = false; btn.innerText = "✨ សរសេរ"; }
-  }
-
-  async function gen(isDemo) {
-    const text = document.getElementById("txt").value.trim();
-    const btn = isDemo ? document.getElementById("demoBtn") : document.getElementById("genBtn");
-    if (!isDemo && !text) return alert("សូមសរសេរអត្ថបទជាមុនសិន!");
-    btn.disabled = true;
-    const oldTxt = btn.innerText;
-    btn.innerText = "⏳ កំពុងបង្កើតសំឡេង...";
-    try {
-      const r = await fetch(API + "/api/generate", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: uid, text: text, voice_id: document.getElementById("voice").value, rate: document.getElementById("rate").value, is_demo: isDemo })
-      });
-      const d = await r.json();
-      if (!r.ok) alert(d.detail || "មានបញ្ហា!");
-      else {
-        document.getElementById("player").src = API + d.audio_url;
-        document.getElementById("dlLink").href = API + d.audio_url;
-        document.getElementById("resBox").classList.remove("hidden");
-      }
-    } catch (e) { alert("សូមរង់ចាំ ៣០ វិនាទី រួចសាកល្បងម្តងទៀត!"); }
-    finally { btn.disabled = false; btn.innerText = oldTxt; }
-  }
-
-  async function vip(target, days) {
-    const sec = document.getElementById("sec").value.trim();
-    if (!target || !sec) return alert("សូមបញ្ចូលព័ត៌មានឱ្យគ្រប់!");
-    try {
-      const r = await fetch(API + "/api/admin/approve", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Key": sec }, body: JSON.stringify({ user_id: target, days: days }) });
-      const d = await r.json();
-      if (!r.ok) alert(d.detail || "បរាជ័យ!");
-      else { alert("✅ បានធ្វើបច្ចុប្បន្នភាពគណនី " + d.user_id + "!"); status(); loadUsers(); }
-    } catch (e) { alert("មានបញ្ហាភ្ជាប់ Server!"); }
-  }
-
-  async function loadUsers() {
-    const sec = document.getElementById("sec").value.trim();
-    if (!sec) return alert("សូមបញ្ចូលលេខកូដសម្ងាត់ Admin!");
-    try {
-      const r = await fetch(API + "/api/admin/users", { headers: { "X-Admin-Key": sec } });
-      const d = await r.json();
-      if (!r.ok) return alert(d.detail || "បរាជ័យ!");
-      const box = document.getElementById("userList");
-      if (!d.users.length) return box.innerHTML = "<p style='text-align:center;color:#64748b;'>មិនទាន់មានអតិថិជនទេ</p>";
-      box.innerHTML = d.users.map(function(u) { return "<div class='user-item'><div><b>" + u.user_id + "</b><br><span style='color:#64748b;'>សល់ " + u.days_remaining + " ថ្ងៃ (" + u.expiry + ")</span></div><button onclick=\"vip('" + u.user_id + "', 0)\" style='background:#fee2e2;color:#dc2626;border:none;padding:6px 10px;border-radius:8px;font-weight:bold;'>បិទសិទ្ធិ</button></div>"; }).join("");
-    } catch (e) { alert("មានបញ្ហាភ្ជាប់ Server!"); }
-  }
-  status();
+  function sendTelegram() { window.open("https://"+"t.me/"+TG_USER+"?text="+encodeURIComponent("សួស្តី Admin! ខ្ញុំចង់ទិញកញ្ចប់ "+selectedPlanText+" សម្រាប់ MN Voice Studio។ ID របស់ខ្ញុំ៖ "+uid), "_blank"); }
+  function renderHistory() { const h = historyItems.length ? historyItems.map(x => `<div style="padding:8px 0;border-bottom:1px solid #f1f5f9;"><div>${x.text.slice(0,60)}...</div><div style="font-size:11px;color:#64748b;">${x.voice} • ${x.time}</div></div>`).join("") : "មិនទាន់មានប្រវត្តិទេ"; document.getElementById("recentList").innerHTML = h; document.getElementById("fullHistoryList").innerHTML = h; }
+  async function status() { const b = document.getElementById("badge"); try { const r = await fetch(API+"/api/status/"+uid); const d = await r.json(); isVip = d.is_vip; b.className = isVip?"badge-vip":"badge-free"; b.innerText = isVip?(d.days_remaining>1000?"ADMIN":"Pro ("+d.days_remaining+"d)"):"Free (1,000)"; countChar(); } catch(e) { b.innerText="Connecting..."; } }
+  async function playSample(vid) { try { const r = await fetch(API+"/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:uid,text:"demo",voice_id:vid,is_demo:true})}); const d = await r.json(); if(r.ok) new Audio(API+d.audio_url).play(); } catch(e){} }
+  async function aiWrite() { const t = document.getElementById("aiTopic").value.trim(), b = document.getElementById("aiBtn"); if(!t) return alert("សូមវាយប្រធានបទ!"); b.disabled=true; b.innerText="⏳"; try { const r = await fetch(API+"/api/ai-write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:uid,topic:t})}); const d = await r.json(); if(!r.ok) alert(d.detail); else { document.getElementById("txt").value=d.script; countChar(); } } catch(e){alert("AI Error!");} finally{b.disabled=false;b.innerText="✨ សរសេរ";} }
+  async function gen() { const t = document.getElementById("txt").value.trim(), b = document.getElementById("genBtn"); if(!t) return alert("សូមសរសេរអត្ថបទ!"); b.disabled=true; b.innerText="⏳ កំពុងបង្កើត..."; try { const r = await fetch(API+"/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:uid,text:t,voice_id:currentVoice,rate:document.getElementById("rate").value,is_demo:false})}); const d = await r.json(); if(!r.ok) alert(d.detail); else { const u = API+d.audio_url; document.getElementById("player").src=u; document.getElementById("resBox").classList.remove("hidden"); document.getElementById("dlLink").classList.toggle("hidden",!d.can_download); document.getElementById("lockDlBtn").classList.toggle("hidden",d.can_download); if(d.can_download) document.getElementById("dlLink").href=u; historyItems.unshift({text:t,voice:currentVoice,time:new Date().toLocaleTimeString()}); localStorage.setItem("mn_voice_history",JSON.stringify(historyItems.slice(0,15))); renderHistory(); } } catch(e){alert("សូមរង់ចាំ ៣០ វិនាទី រួចសាកល្បងម្តងទៀត!");} finally{b.disabled=false;b.innerText="▶️ បង្កើតសំឡេងឥឡូវនេះ";} }
+  let mediaRec=null, chunks=[];
+  async function toggleRecord() { const b = document.getElementById("recBtn"), s = document.getElementById("recStatus"); if(!mediaRec||mediaRec.state==="inactive"){ try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); mediaRec=new MediaRecorder(st); chunks=[]; mediaRec.ondataavailable=e=>chunks.push(e.data); mediaRec.onstop=()=>uploadCloneBlob(new Blob(chunks,{type:"audio/webm"}),"rec.webm"); mediaRec.start(); b.innerText="⏹️ បញ្ឈប់"; s.innerText="🔴 កំពុងថត... និយាយ ១៥-៣០ វិនាទី"; }catch(e){alert("សូមអនុញ្ញាតមីក្រូហ្វូន!");} } else { mediaRec.stop(); b.innerText="🎙️ ថតសំឡេងផ្ទាល់"; s.innerText="⏳ កំពុងក្លូន..."; } }
+  function handleCloneFile(i) { if(i.files[0]) uploadCloneBlob(i.files[0], i.files[0].name); }
+  async function uploadCloneBlob(blob, fn) { const fd=new FormData(); fd.append("user_id",uid); fd.append("name",document.getElementById("cloneName").value.trim()||"សំឡេងថ្មី"); fd.append("file",blob,fn); try{ const r=await fetch(API+"/api/clone-voice",{method:"POST",body:fd}); const d=await r.json(); if(!r.ok) alert(d.detail); else{ alert("✅ ក្លូនជោគជ័យ!"); VOICES.unshift({id:d.voice.id,name:d.voice.name,desc:"សំឡេងក្លូនផ្ទាល់ខ្លួន"}); renderVoices(); nav("voices"); } }catch(e){alert("Error!");} document.getElementById("recStatus").innerText=""; }
+  async function vip(target, days) { const sec=document.getElementById("sec").value.trim(); if(!target||!sec) return alert("សូមបញ្ចូលព័ត៌មាន!"); try{ const r=await fetch(API+"/api/admin/approve",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":sec},body:JSON.stringify({user_id:target,days:days})}); const d=await r.json(); if(!r.ok) alert(d.detail); else{ alert("✅ បានធ្វើបច្ចុប្បន្នភាព!"); status(); loadUsers(); } }catch(e){alert("Error!");} }
+  async function loadUsers() { const sec=document.getElementById("sec").value.trim(); if(!sec) return alert("សូមបញ្ចូលលេខកូដ Admin!"); try{ const r=await fetch(API+"/api/admin/users",{headers:{"X-Admin-Key":sec}}); const d=await r.json(); if(r.ok) document.getElementById("userList").innerHTML=d.users.map(u=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;"><span><b>${u.user_id}</b> (${u.days_remaining}d)</span><button class="btn-sm" onclick="vip('${u.user_id}',0)">បិទ</button></div>`).join(""); }catch(e){} }
+  renderVoices(); renderHistory(); status();
 </script>
 </body>
 </html>
+
+
